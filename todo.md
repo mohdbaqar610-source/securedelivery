@@ -1,0 +1,67 @@
+# Project TODO
+
+- [x] Import the provided Secure Delivery storefront source while preserving the existing UI and order flow.
+- [x] Keep the order-request submission procedure wired to the managed database so valid orders are persisted.
+- [x] Verify the managed database schema contains all tables and columns required by the existing order flow.
+- [x] Configure owner email notifications using server-side deployment configuration only.
+- [x] Ensure full card numbers, expiry values, and CVVs are excluded from email bodies and persistent storage.
+- [x] Add or update Vitest coverage for successful order persistence, email notification behavior, and card-data exclusion.
+- [x] Run TypeScript checks, tests, and production build.
+- [x] Save the final project checkpoint and provide the preview/deployment instructions.
+- [x] Remove or neutralize card fields from order-request persistence while keeping the checkout form and validation flow intact.
+- [x] Add tests proving card fields are omitted from both owner emails and saved order-request records.
+- [x] Validate the newly created send-enabled Resend API key and verified sender through secure deployment configuration.
+- [x] Reconcile managed migration metadata with the verified imported schema after provisioning the missing tables.
+- [x] Import the updated contact ZIP source into the managed project while preserving managed metadata and secure card-data handling.
+- [x] Validate the updated contact flow with full tests, TypeScript, production build, and preview.
+- [x] Save a new publish-ready checkpoint for the updated contact version.
+- [x] Interactively submit the updated /contact form and confirm its success state appears without client errors.
+- [x] Add and run client-side tests for Contact page rendering and form submission behavior.
+- [x] Diagnose missing image assets on the public deployment without changing unrelated storefront or order behavior.
+- [x] Repair image hosting/references and verify hero and medicine images load in preview and production.
+- [x] Remove `(323) 328-7708` from every visible site location while preserving the other phone number.
+- [x] Remove `www.pillsbestshop.com` from every visible site location while preserving `secureedelivery.com`.
+- [x] Verify the two requested removals with tests, build, and preview, then save a new checkpoint.
+- [x] Add a hamburger-style collapsible categories control that reveals the medicine slider on click.
+- [x] Repair the missing amber pharmacy bottle and botanical wellness image in the About section.
+- [x] Reduce medicine card and image sizes responsively so at least three fit across on mobile where practical.
+- [x] Add focused responsive/navigation/image tests and verify desktop/mobile previews, then save a checkpoint.
+- [x] Verify the generated About still-life asset resolves with HTTP 200 and non-zero dimensions in preview and public deployment.
+- [x] Capture desktop preview verification for the new Categories control and compact medicine layout alongside the mobile verification.
+- [x] Save a final checkpoint after the Categories, About-image, and responsive updates.
+- [x] Save and deliver the final checkpoint containing the Categories menu, About image asset, and responsive mobile sizing changes.
+- [x] Restore the original Home page medicine loop and leave the Shop/All Products Categories menu unchanged.
+- [x] Remove only the About-page still-life image while preserving the About copy and layout.
+- [x] Add regression checks for Home loop restoration, About image removal, and Shop/All Products behavior; verify and checkpoint.
+- [x] Save and deliver a checkpoint after restoring the Home medicine loop and removing the About image.
+- [x] Make Shop and All Products category trigger icon-only with no visible “Categories” label.
+- [x] Open the medicine slider vertically from the hamburger trigger on Shop and All Products.
+- [x] Remove the catalog count and Sort by controls from Shop and All Products while preserving Home/footer sliders.
+- [x] Add regression coverage, verify all affected routes, and save a checkpoint.
+- [x] Save and deliver the final checkpoint containing the icon-only vertical Shop/All Products category menu and removed catalog toolbar.
+- [x] Add two distinct medicines to the Home page selection without duplicating existing cards.
+- [x] Close the top-right hamburger menu automatically after a navigation option or link is clicked.
+- [x] Add regression tests and verify Home, navigation, mobile layout, and production build, then save a checkpoint.
+- [x] Save and deliver the final checkpoint containing the two new Home medicines and automatic hamburger-menu close behavior.
+- [x] Remove the All and Medicines filter buttons from the Shop and All Products hamburger panel.
+- [x] Preserve the vertical medicine list and update regression coverage for the simplified panel.
+- [x] Verify the affected routes and build, then save and deliver a checkpoint.
+- [x] Save and deliver the final checkpoint after removing the All and Medicines buttons from the Shop and All Products hamburger panel.
+- [x] Map the current Manus Auth integration and Railway environment requirements.
+- [x] Compare custom JWT and Firebase Auth for this storefront.
+- [x] Document a secure migration path that preserves the existing order flow and adds authentication tests.
+- [x] Replace Manus Auth with custom JWT sessions using secure HttpOnly cookies.
+- [x] Add password hashing, registration, login, logout, and current-user endpoints without storing card data.
+- [x] Replace frontend Manus login state with JWT auth UI while preserving order/profile flows.
+- [x] Add auth and regression tests, apply the managed schema migration, and verify the production build.
+- [x] Save and deliver a JWT migration checkpoint with Railway environment-variable instructions.
+- [x] Update remaining OAuth/Manus user-facing copy and documentation to describe JWT and secure cookies.
+- [x] Add direct auth.register, auth.login, auth.me, and account auth UI regression tests.
+- [x] Save and deliver a post-JWT checkpoint with the Railway configuration guide.
+- [x] Add a successful auth.login test verifying password validation, sign-in timestamp update, and session cookie issuance.
+- [x] Add an authenticated account-view regression test confirming the session-backed account flow renders correctly.
+- [x] Configure the dedicated SECURE_DELIVERY_JWT_SECRET in the deployed environment and verify registration/session persistence without changing storefront or order behavior.
+- [x] Perform an end-to-end live registration and refresh check using a disposable test account.
+- [x] Confirm the production variable name is SECURE_DELIVERY_JWT_SECRET and align the TODO wording with the implementation.
+- [x] Add a committed JWT register-to-auth.me cookie-session integration test covering session persistence beyond ad-hoc local curl verification.
+- [x] Strengthen the committed JWT session test to authenticate auth.me through createContext using the issued cookie, without manual ctx.user injection.

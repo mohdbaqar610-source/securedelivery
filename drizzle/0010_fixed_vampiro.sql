@@ -1,0 +1,1 @@
+ALTER TABLE `order_requests` ADD `paymentMethod` enum('Bitcoin','Zelle','Venmo','Western Union','Credit Card') NOT NULL;

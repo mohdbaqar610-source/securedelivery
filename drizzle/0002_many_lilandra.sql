@@ -1,0 +1,1 @@
+ALTER TABLE `orders` MODIFY COLUMN `placedAt` bigint unsigned NOT NULL;
