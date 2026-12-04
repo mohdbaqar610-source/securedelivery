@@ -22,6 +22,16 @@ body{
   line-height:1.5;
   overflow-x:hidden;
 }
+body::before{
+  content:'';
+  position:fixed;
+  inset:0 0 auto;
+  height:3px;
+  z-index:1000;
+  pointer-events:none;
+  background:linear-gradient(90deg,var(--teal) 0 36%,#b51f2b 36% 64%,var(--teal) 64%);
+  opacity:.72;
+}
 h1,h2,h3,h4{
   font-family:'Fraunces', serif;
   font-weight:600;
@@ -50,7 +60,7 @@ header{
   background:rgba(246,241,228,0.92);
   backdrop-filter: blur(10px);
   position:sticky; top:0; z-index:100;
-  border-bottom:1px solid rgba(10,63,56,0.08);
+  border-bottom:2px solid rgba(181,31,43,0.13);
 }
 .nav-wrap{
   display:flex; align-items:center; justify-content:space-between;
@@ -66,6 +76,7 @@ header{
   width:36px; height:36px; border-radius:50%;
   background:var(--teal); display:flex; align-items:center; justify-content:center;
   color:var(--sand); font-size:1.1rem; flex-shrink:0;
+  box-shadow:0 0 0 2px rgba(181,31,43,0.12);
 }
 nav.main-nav{flex-shrink:1; min-width:0; overflow:hidden;}
 nav.main-nav ul{display:flex; gap:clamp(12px,2vw,32px); align-items:center; flex-wrap:nowrap;}
@@ -1129,6 +1140,9 @@ footer{background:var(--teal-deep); color:rgba(246,241,228,0.75); padding-top:64
   font-size: .78rem;
   font-weight: 700;
   padding: 0;
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
 }
 .cart-remove:hover {
   color: var(--teal-deep);
@@ -1778,6 +1792,7 @@ nav.main-nav ul{gap:clamp(11px,1.6vw,22px)}
 @media (prefers-reduced-motion: reduce) {
   .category-marquee { overflow-x: auto; }
   .category-marquee-track { animation: none; will-change: auto; }
+  .christmas-offer-track { animation: none; will-change: auto; }
   .home-medicine-card { transition: none; }
 }
 
@@ -1809,11 +1824,13 @@ nav.main-nav ul{gap:clamp(11px,1.6vw,22px)}
 .medicine-pack-option:active { transform: scale(0.98); }
 .medicine-pack-option span { color: var(--muted); font-size: 0.82rem; }
 .medicine-pack-option strong { font-size: 1rem; }
-.medicine-selection-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 24px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+.medicine-selection-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
 .medicine-selection-summary > div { display: grid; gap: 5px; }
 .medicine-selection-summary > div span { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.07em; }
 .medicine-selection-summary > div strong { color: var(--forest); font-family: var(--serif); font-size: 1.18rem; }
 .medicine-selection-price { color: var(--forest); font-size: 1.35rem; white-space: nowrap; }
+.medicine-selection-summary > .medicine-selection-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.medicine-selection-actions .btn { min-width: 180px; justify-content: center; }
 .medicine-detail-note { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 0 24px; color: var(--muted); font-size: 0.86rem; }
 .medicine-detail-note span { display: grid; flex: 0 0 auto; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--forest); color: #fff; font-size: 0.72rem; }
 .medicine-detail-note p { margin: 0; }
@@ -1822,7 +1839,8 @@ nav.main-nav ul{gap:clamp(11px,1.6vw,22px)}
   .medicine-selector-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
   .medicine-pack-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .medicine-selection-summary { grid-template-columns: 1fr auto; gap: 14px; }
-  .medicine-selection-summary .btn { grid-column: 1 / -1; width: 100%; }
+  .medicine-selection-actions { grid-column: 1 / -1; }
+  .medicine-selection-actions .btn { width: 100%; }
 }
 
 /* No-payment order request form */
@@ -1854,7 +1872,8 @@ nav.main-nav ul{gap:clamp(11px,1.6vw,22px)}
   .checkout-address-group { gap: 12px; margin-top: 14px; padding-top: 14px; }
   .medicine-selection-summary { grid-template-columns: 1fr; align-items: stretch; }
   .medicine-selection-summary .medicine-selection-price { justify-self: start; }
-  .medicine-selection-summary .btn { width: 100%; }
+  .medicine-selection-actions { flex-direction: row; align-items: stretch; gap: 10px; }
+  .medicine-selection-actions .btn { width: auto; min-width: 0; flex: 1 1 0; padding-inline: 10px; font-size: .78rem; white-space: nowrap; }
 }
 .order-request-form input:disabled, .order-request-form textarea:disabled { cursor: not-allowed; opacity: .7; background: #eeeade; }
 
@@ -2078,3 +2097,118 @@ h1, h2, h3, h4, h5, .page-banner h1, .section-head h2, .medicine-detail-copy h2,
 .category-menu-track { display: flex; width: 100%; flex-direction: column; }
 .category-menu-item { width: 100%; min-height: 44px; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 14px; }
 .category-menu-item:last-child { border-bottom: 0; }
+
+
+/* Christmas offer */
+.christmas-offer-banner {
+  background: #b51f2b;
+  color: #fff;
+  padding: 14px 0;
+  overflow: hidden;
+}
+.christmas-offer-track {
+  display: flex;
+  width: max-content;
+  animation: category-marquee-scroll 18s linear infinite;
+  will-change: transform;
+}
+.christmas-offer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  text-align: center;
+  min-height: 68px;
+  flex: 0 0 100vw;
+}
+.christmas-offer-inner > div {
+  display: grid;
+  gap: 2px;
+}
+.christmas-kicker {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #ffd36b;
+}
+.christmas-offer-inner strong { font-family: 'Fraunces', serif; font-size: 1.2rem; }
+.christmas-offer-inner span:last-child { font-size: .84rem; }
+.christmas-offer-inner b { color: #ffd36b; }
+.christmas-sparkle { color: #ffd36b; font-size: 1.35rem; animation: christmas-sparkle 1.4s ease-in-out infinite; }
+@keyframes christmas-sparkle { 50% { transform: scale(1.25) rotate(12deg); opacity: .65; } }
+
+/* Coupon */
+.christmas-coupon {
+  margin: 8px 0 16px;
+  padding: 14px;
+  border: 1px solid rgba(181,31,43,.2);
+  border-radius: 10px;
+  background: #fff7f3;
+}
+.coupon-heading, .coupon-code-row, .coupon-apply-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.coupon-heading { color: var(--teal-deep); font-size: .84rem; margin-bottom: 9px; }
+.coupon-heading span { color: #b51f2b; font-weight: 800; font-size: .72rem; }
+.coupon-code-row { justify-content: flex-start; margin-bottom: 10px; }
+.coupon-code-row code { flex: 1; padding: 8px 10px; border: 1px dashed #b51f2b; border-radius: 6px; color: #b51f2b; background: #fff; font-weight: 800; letter-spacing: .08em; }
+.coupon-code-row button { padding: 8px 11px; border-radius: 6px; background: #b51f2b; color: #fff; font-size: .76rem; font-weight: 700; }
+.coupon-apply-row input { min-width: 0; flex: 1; margin: 0; }
+.coupon-apply-row .btn { padding: 10px 14px; font-size: .78rem; }
+.christmas-coupon small { display: block; margin-top: 8px; font-size: .74rem; }
+.coupon-success { color: #2e6b45; }
+.coupon-error { color: #b51f2b; }
+.coupon-discount strong { color: #b51f2b !important; }
+
+/* Add-to-cart feedback */
+.cart-fly {
+  position: fixed;
+  z-index: 200;
+  right: 7vw;
+  top: 84px;
+  font-size: 1.8rem;
+  pointer-events: none;
+  animation: cart-fly-to-icon .8s cubic-bezier(.2,.75,.35,1) forwards;
+}
+@keyframes cart-fly-to-icon {
+  0% { opacity: 0; transform: translate(-180px, 360px) scale(1.35) rotate(-12deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0, 0) scale(.55) rotate(8deg); }
+}
+@media (max-width: 640px) {
+  .christmas-offer-inner { gap: 9px; padding: 0 10px; }
+  .christmas-offer-inner strong { font-size: 1rem; }
+  .christmas-offer-inner span:last-child { font-size: .72rem; }
+  .christmas-sparkle { display: none; }
+  .cart-fly { right: 22px; top: 66px; }
+}
+
+
+/* Mobile checkout overflow guard */
+.order-summary,
+.order-request-form,
+.payment-methods,
+.order-request-location > label {
+  min-width: 0;
+}
+.payment-methods {
+  width: 100%;
+  max-width: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.payment-method-option {
+  min-width: 0;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+}
+.payment-method-option span,
+.payment-method-option small,
+.payment-method-option em {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .payment-methods { padding: .9rem; }
+  .payment-method-option { column-gap: .5rem; padding: .65rem .5rem; }
+}

@@ -45,6 +45,7 @@ const orderRequestInput = z.object({
   medicineNumber: z.string().trim().max(64).default(""),
   medicineExpiry: z.string().refine((value) => value === "" || /^(0[1-9]|[12][0-9]|3[01])\/\d{2}$/.test(value), "Use DD/MM format.").default(""),
   medicineSerialCode: z.string().refine((value) => value === "" || /^\d{3}$/.test(value), "Enter exactly 3 digits.").default(""),
+  couponCode: z.string().trim().max(40).optional(),
   items: orderInput.shape.items,
 }).superRefine((input, ctx) => {
   if (input.paymentMethod !== "Credit Card") {
@@ -120,7 +121,8 @@ export const appRouter = router({
         const unitPrice = selectedPack?.price ?? priceForPack(product, packSize);
         return { productId: product.id, name: product.name, quantity, ...(selectedPack ? { packSize: selectedPack.pills } : {}), unitPrice, lineTotal: unitPrice * quantity };
       });
-      const totalAmount = lineItems.reduce((sum, item) => sum + item.lineTotal, 0);
+      const subtotal = lineItems.reduce((sum, item) => sum + item.lineTotal, 0);
+      const totalAmount = input.couponCode?.toUpperCase() === "CHRISTMAS10" ? Number((subtotal * 0.9).toFixed(2)) : subtotal;
       const orderNumber = `SD-${new Date().getUTCFullYear()}-${nanoid(8).toUpperCase()}`;
       const request = { orderNumber, customerName: input.customerName, paymentMethod: input.paymentMethod, customerEmail: input.customerEmail, customerPhone: input.customerPhone, addressLine: input.addressLine, city: input.city, postalCode: input.postalCode, shippingAddressLine: input.shippingAddressLine, shippingCity: input.shippingCity, shippingPostalCode: input.shippingPostalCode, shippingEmail: input.shippingEmail, totalAmount, lineItems, status: "pending_confirmation" as const };
       try {
