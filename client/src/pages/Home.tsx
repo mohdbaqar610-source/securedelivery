@@ -343,7 +343,7 @@ function CartContent() {
       <section>
         <div className="container">
           {!items.length ? (
-            <div className="state-card"><div className="cart-empty-icon">🛒</div><h2>Your cart is empty</h2><p>{message || "Add some everyday essentials and they'll appear here."}</p>{message && <Link className="btn btn-outline" href="/">Continue browsing →</Link>}{!message && <Link className="btn btn-primary" href="/">Browse products →</Link>}</div>
+            <div className="state-card">{message ? <><div className="order-success-check" aria-hidden="true"><svg viewBox="0 0 52 52" role="img"><circle cx="26" cy="26" r="24" /><path d="m14 27 8 8 16-18" /></svg></div><h2 className="order-success-title">Thank you for ordering</h2><p>{message}</p><Link className="btn btn-outline" href="/">Continue browsing →</Link></> : <><div className="cart-empty-icon">🛒</div><h2>Your cart is empty</h2><p>Add some everyday essentials and they'll appear here.</p><Link className="btn btn-primary" href="/">Browse products →</Link></>}</div>
           ) : (
             <div className="cart-layout">
               <div>
